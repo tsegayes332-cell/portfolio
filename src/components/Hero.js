@@ -1,313 +1,108 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { profile, hero, highlights, projects } from '../data/profile';
+import { ArrowRightIcon, DownloadIcon, GitHubIcon, MailIcon } from './Icons';
 
-const Hero = () => {
-  const [activeTab, setActiveTab] = useState('developer.ts');
+const featured = projects[0];
 
-  return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center relative overflow-hidden pt-28 pb-16 bg-white"
-    >
-      <div className="container-custom w-full relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Intro */}
-          <div className="lg:col-span-6 text-center lg:text-left">
-            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-black mb-4 leading-tight tracking-tight">
-              Hi, I'm Selamawit
-            </h1>
-
-            <h2 className="text-xl sm:text-2xl text-black font-bold mb-6 flex items-center justify-center lg:justify-start gap-2">
-              <span>Full-Stack &amp; Mobile Developer</span>
-            </h2>
-
-            <div
-              className="w-16 h-1 rounded-full mx-auto lg:mx-0 mb-6 bg-primary"
-            />
-
-            <p className="text-base sm:text-lg text-slate-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              Computer Science graduate from Haramaya University. I design and build production-ready web platforms and cross-platform mobile apps with a focus on clean architecture, performance, and real-world utility.
+const Hero = () => (
+  <section id="top" className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-gradient-to-b from-slate-50 to-white"
+    />
+    <div className="container-custom">
+      <div className="grid items-center gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          {profile.openToWork && (
+            <p className="flex items-center gap-2 text-sm font-medium text-slate-600">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Open to new opportunities
             </p>
+          )}
 
-            {/* Quick Tech Highlights */}
-            <div className="flex flex-wrap gap-2 justify-center lg:justify-start mb-8">
-              {[
-                'React',
-                'React Native',
-                'Node.js',
-                'Express',
-                'TypeScript',
-                'MongoDB',
-                'MySQL',
-              ].map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 border border-slate-200"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
+            {profile.name}
+          </h1>
+          <p className="mt-4 text-xl font-medium leading-snug text-slate-700 sm:text-2xl">
+            {hero.headline}
+          </p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">{hero.intro}</p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
-              <a
-                href="#projects"
-                className="btn-primary inline-flex items-center justify-center gap-2 text-sm font-semibold shadow-sm"
-              >
-                <span>Explore Projects</span>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-              <a
-                href="#contact"
-                className="btn-secondary inline-flex items-center justify-center gap-2 text-sm font-semibold shadow-sm"
-              >
-                Contact Me
-              </a>
-            </div>
-
-            {/* Resume & Social Links */}
-            <div className="flex items-center gap-6 justify-center lg:justify-start">
-              <a
-                href="/resume.pdf"
-                download
-                className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-primary transition-colors"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                  />
-                </svg>
-                <span>Download Resume</span>
-              </a>
-
-              <div className="flex space-x-3">
-                <a
-                  href="https://github.com/tsegayes332-cell"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub Profile"
-                  className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-primary hover:border-primary transition-all shadow-sm"
-                >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                  </svg>
-                </a>
-                <a
-                  href="mailto:tsegayes332@gmail.com"
-                  aria-label="Email Contact"
-                  className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-primary hover:border-primary transition-all shadow-sm"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#projects" className="btn-primary">
+              View my work
+              <ArrowRightIcon />
+            </a>
+            <a href={profile.resume} download className="btn-secondary">
+              <DownloadIcon />
+              Download CV
+            </a>
           </div>
 
-          {/* Right Column: Code & Terminal Window */}
-          <div className="lg:col-span-6 relative mt-6 lg:mt-0">
-            {/* Code Editor Container */}
-            <div
-              className="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0F172A] shadow-xl"
+          <div className="mt-8 flex items-center gap-5 text-sm text-slate-500">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 hover:text-slate-900"
             >
-              {/* Window Titlebar */}
-              <div
-                className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-[#1E293B]"
-              >
-                {/* Window Controls */}
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-rose-500 inline-block opacity-85 hover:opacity-100 transition-opacity" />
-                  <span className="w-3 h-3 rounded-full bg-amber-500 inline-block opacity-85 hover:opacity-100 transition-opacity" />
-                  <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block opacity-85 hover:opacity-100 transition-opacity" />
-                </div>
-
-                {/* Tabs */}
-                <div className="flex items-center gap-1 text-xs">
-                  <button
-                    onClick={() => setActiveTab('developer.ts')}
-                    className={`px-3 py-1 rounded-md transition-all font-mono flex items-center gap-1.5 ${
-                      activeTab === 'developer.ts'
-                        ? 'bg-[#0B0F19] text-blue-400 font-semibold'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <span className="text-blue-400">TS</span>
-                    <span>developer.ts</span>
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('stats.sh')}
-                    className={`px-3 py-1 rounded-md transition-all font-mono flex items-center gap-1.5 ${
-                      activeTab === 'stats.sh'
-                        ? 'bg-[#0B0F19] text-emerald-400 font-semibold'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <span className="text-emerald-400">$</span>
-                    <span>status.sh</span>
-                  </button>
-                </div>
-
-                {/* Status Indicator */}
-                <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span className="hidden sm:inline text-[11px] text-slate-300">Ready</span>
-                </div>
-              </div>
-
-              {/* Code Content Area */}
-              <div className="p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto select-none">
-                {activeTab === 'developer.ts' ? (
-                  <div className="space-y-1 text-slate-300">
-                    <div>
-                      <span className="text-purple-400">const</span>{' '}
-                      <span className="text-blue-300 font-semibold">developer</span>
-                      <span className="text-slate-400">:</span>{' '}
-                      <span className="text-amber-300">DeveloperProfile</span>{' '}
-                      <span className="text-slate-400">=</span> <span className="text-slate-400">{'{'}</span>
-                    </div>
-
-                    <div className="pl-4">
-                      <span className="text-sky-300">name</span>
-                      <span className="text-slate-400">:</span>{' '}
-                      <span className="text-emerald-300">"Selamawit Tsegaye"</span>
-                      <span className="text-slate-400">,</span>
-                    </div>
-
-                    <div className="pl-4">
-                      <span className="text-sky-300">role</span>
-                      <span className="text-slate-400">:</span>{' '}
-                      <span className="text-emerald-300">"Full-Stack &amp; Mobile Engineer"</span>
-                      <span className="text-slate-400">,</span>
-                    </div>
-
-                    <div className="pl-4">
-                      <span className="text-sky-300">location</span>
-                      <span className="text-slate-400">:</span>{' '}
-                      <span className="text-emerald-300">"Addis Ababa, Ethiopia"</span>
-                      <span className="text-slate-400">,</span>
-                    </div>
-
-                    <div className="pl-4">
-                      <span className="text-sky-300">degree</span>
-                      <span className="text-slate-400">:</span>{' '}
-                      <span className="text-emerald-300">"B.Sc. Computer Science"</span>
-                      <span className="text-slate-400">,</span>
-                    </div>
-
-                    <div className="pl-4">
-                      <span className="text-sky-300">primaryStack</span>
-                      <span className="text-slate-400">:</span>{' '}
-                      <span className="text-slate-400">[</span>
-                    </div>
-                    <div className="pl-8 text-amber-200">
-                      <span>"React"</span><span className="text-slate-400">, </span>
-                      <span>"React Native"</span><span className="text-slate-400">, </span>
-                      <span>"Node.js"</span><span className="text-slate-400">, </span>
-                      <span>"MongoDB"</span><span className="text-slate-400">, </span>
-                      <span>"MySQL"</span>
-                    </div>
-                    <div className="pl-4 text-slate-400">],</div>
-
-                    <div className="pl-4">
-                      <span className="text-sky-300">hardWorker</span>
-                      <span className="text-slate-400">:</span>{' '}
-                      <span className="text-orange-400">true</span>
-                      <span className="text-slate-400">,</span>
-                    </div>
-
-                    <div className="pl-4">
-                      <span className="text-sky-300">availableForHire</span>
-                      <span className="text-slate-400">:</span>{' '}
-                      <span className="text-orange-400">true</span>
-                    </div>
-
-                    <div>
-                      <span className="text-slate-400">{'}'};</span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-2 text-slate-300">
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-400 font-bold">$</span>
-                      <span className="text-slate-200">curl -s https://selamawit.dev/status</span>
-                    </div>
-                    <div className="text-slate-400 text-xs pl-2 border-l-2 border-slate-700 py-1">
-                      <div>✓ Systems: <span className="text-emerald-400">All Live &amp; Responsive</span></div>
-                      <div>✓ Projects Shipped: <span className="text-blue-400">4 Full-Stack &amp; Mobile</span></div>
-                      <div>✓ Code Quality: <span className="text-blue-400">Clean, Modular &amp; Documented</span></div>
-                      <div>✓ Database: <span className="text-amber-400">MongoDB, PostgreSQL, MySQL</span></div>
-                    </div>
-                    <div className="flex items-center gap-2 pt-1">
-                      <span className="text-emerald-400 font-bold">$</span>
-                      <span className="text-slate-200">selamawit --contact</span>
-                    </div>
-                    <div className="text-emerald-400 text-xs pl-2">
-                      &gt; Open for exciting software engineering roles! 🚀
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Bottom bar */}
-              <div
-                className="px-4 py-2 text-[11px] font-mono flex items-center justify-between border-t border-slate-800 bg-[#0B0F19] text-slate-400"
-              >
-                <span>UTF-8</span>
-                <span>TypeScript / React</span>
-                <span className="text-emerald-400">● Live Preview</span>
-              </div>
-            </div>
-
-            {/* Metric Badges */}
-            <div
-              className="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-4 bg-white rounded-xl p-3.5 border border-slate-200 shadow-md"
-            >
-              <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-base border border-blue-100">
-                🚀
-              </div>
-              <div>
-                <div className="text-xs font-bold text-slate-900">4 Full-Stack &amp; Mobile Apps</div>
-                <div className="text-[11px] text-slate-500">Shipped &amp; Tested</div>
-              </div>
-            </div>
-
-            <div
-              className="hidden sm:flex items-center gap-2 absolute -top-4 -right-3 bg-white rounded-xl px-3.5 py-2 border border-slate-200 shadow-md"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="text-xs font-semibold text-slate-800">Open to Work</span>
-            </div>
+              <GitHubIcon className="h-4 w-4" />
+              GitHub
+            </a>
+            <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 hover:text-slate-900">
+              <MailIcon className="h-4 w-4" />
+              {profile.email}
+            </a>
           </div>
+        </div>
 
+        <div className="lg:col-span-6">
+          <a
+            href={featured.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block"
+            aria-label={`Open the live ${featured.title} site`}
+          >
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl shadow-slate-900/10 transition-transform duration-300 group-hover:-translate-y-1">
+              <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
+                <div className="flex gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                </div>
+                <div className="flex-1 truncate rounded-md bg-white px-3 py-1 text-center text-xs text-slate-500 ring-1 ring-slate-200">
+                  {featured.demo.replace('https://', '')}
+                </div>
+              </div>
+              <img
+                src={featured.image}
+                alt={`${featured.title} homepage`}
+                width="1440"
+                height="900"
+                className="block aspect-[16/10] w-full object-cover"
+              />
+            </div>
+          </a>
+          <p className="mt-4 text-sm text-slate-500">
+            <span className="font-semibold text-slate-900">Featured: {featured.title}</span> · {featured.type}
+          </p>
         </div>
       </div>
 
-      {/* Scroll Down Indicator */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
-        <a
-          href="#about"
-          className="text-slate-400 hover:text-primary transition-colors p-2 inline-block"
-          aria-label="Scroll to About section"
-        >
-          <svg className="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </a>
-      </div>
-    </section>
-  );
-};
+      <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 md:mt-24 lg:grid-cols-4">
+        {highlights.map((item) => (
+          <div key={item.label} className="flex flex-col-reverse justify-end bg-white p-5 sm:p-6">
+            <dt className="mt-1 text-sm leading-snug text-slate-600">{item.label}</dt>
+            <dd className="text-3xl font-bold tracking-tight text-slate-900">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
 
 export default Hero;

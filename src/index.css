@@ -2,121 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white text-slate-900 font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-primary text-white;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
 }
 
-body {
-  margin: 0;
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #FFFFFF;
-  color: #0F172A;
+@layer components {
+  .container-custom {
+    @apply max-w-6xl mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold text-primary;
+  }
+
+  .section-title {
+    @apply mt-2 text-3xl md:text-4xl font-bold tracking-tight text-slate-900;
+  }
+
+  .section-lead {
+    @apply mt-4 max-w-2xl text-base md:text-lg text-slate-600 leading-relaxed;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-slate-900 text-white hover:bg-slate-700;
+  }
+
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-900 hover:border-slate-400 hover:bg-slate-50;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 underline-offset-4 hover:text-primary hover:underline;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* Card Hover Effects */
-.card-hover {
-  transition: all 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.08);
-}
-
-/* Button Styles */
-.btn-primary {
-  @apply px-8 py-3 bg-primary text-white rounded-lg font-medium;
-  transition: all 0.25s ease;
-}
-
-.btn-primary:hover {
-  transform: translateY(-1px);
-  background-color: #1D4ED8;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-}
-
-.btn-secondary {
-  @apply px-8 py-3 border border-light-gray text-text-primary rounded-lg font-medium bg-white;
-  transition: all 0.25s ease;
-}
-
-.btn-secondary:hover {
-  transform: translateY(-1px);
-  border-color: #2563EB;
-  color: #2563EB;
-  background-color: #F8FAFC;
-}
-
-/* Section Spacing */
-.section-padding {
-  @apply py-20 md:py-28;
-}
-
-/* Container */
-.container-custom {
-  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-/* Section Title */
-.section-title {
-  @apply text-3xl md:text-4xl font-bold text-center mb-4 text-text-primary;
-}
-
-.section-subtitle {
-  @apply text-base text-text-secondary text-center max-w-xl mx-auto mb-16;
-}
-
-/* Decoration */
-.decoration-line {
-  width: 48px;
-  height: 3px;
-  background: #2563EB;
-  border-radius: 2px;
-}
-
-/* Selection Color */
-::selection {
-  background-color: #2563EB;
-  color: white;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F1F5F9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 3px;
-  transition: background 0.3s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2563EB;
-}
-
-/* Smooth image loading */
-img {
-  transition: opacity 0.3s ease, transform 0.4s ease;
-}
-
-/* Focus states for accessibility */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #2563EB;
-  outline-offset: 2px;
-  border-radius: 4px;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
