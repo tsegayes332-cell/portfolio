@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { profile } from '../data/profile';
 import { GitHubIcon, MailIcon, PhoneIcon, PinIcon } from './Icons';
+import Reveal from './Reveal';
 
 const emptyForm = { name: '', email: '', subject: '', message: '' };
 
@@ -58,9 +59,9 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section border-t border-slate-200">
+    <section id="contact" className="section">
       <div className="container-custom grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <Reveal className="lg:col-span-5">
           <p className="eyebrow">Contact</p>
           <h2 className="section-title">Let's work together</h2>
           <p className="section-lead">
@@ -71,7 +72,7 @@ const Contact = () => {
           <ul className="mt-8 space-y-4">
             {contactRows.map(({ label, value, href, Icon, external }) => (
               <li key={label} className="flex items-center gap-4">
-                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-white text-slate-600 shadow-soft ring-1 ring-slate-900/5">
                   <Icon className="h-[18px] w-[18px]" />
                 </span>
                 <div className="text-sm">
@@ -80,7 +81,7 @@ const Contact = () => {
                     <a
                       href={href}
                       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="font-medium text-slate-900 hover:text-primary"
+                      className="font-medium text-slate-900 transition-colors duration-300 hover:text-primary"
                     >
                       {value}
                     </a>
@@ -91,13 +92,10 @@ const Contact = () => {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-7">
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
-          >
+        <Reveal delay={150} className="lg:col-span-7">
+          <form onSubmit={handleSubmit} className="card p-6 sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-slate-700">
@@ -170,12 +168,12 @@ const Contact = () => {
 
             <div aria-live="polite" className="text-sm">
               {status === 'sent' && (
-                <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-emerald-800">
+                <p className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-emerald-800">
                   Thanks, your message has been sent. I'll get back to you soon.
                 </p>
               )}
               {status === 'mailto' && (
-                <p className="mt-4 rounded-lg bg-slate-50 px-4 py-3 text-slate-700">
+                <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-slate-700">
                   Your email app should open with the message filled in. If nothing happened, email me at{' '}
                   <a href={`mailto:${profile.email}`} className="font-medium text-primary underline">
                     {profile.email}
@@ -184,7 +182,7 @@ const Contact = () => {
                 </p>
               )}
               {status === 'error' && (
-                <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-red-800">
+                <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-red-800">
                   Sorry, the message couldn't be sent. Please email me at{' '}
                   <a href={`mailto:${profile.email}`} className="font-medium underline">
                     {profile.email}
@@ -194,7 +192,7 @@ const Contact = () => {
               )}
             </div>
           </form>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

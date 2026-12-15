@@ -1,31 +1,38 @@
 import React from 'react';
 import { skills } from '../data/profile';
+import Reveal from './Reveal';
 
 const Skills = () => (
-  <section id="skills" className="section border-t border-slate-200 bg-slate-50">
+  <section id="skills" className="section">
     <div className="container-custom">
-      <p className="eyebrow">Skills</p>
-      <h2 className="section-title">Tools I work with</h2>
+      <Reveal>
+        <p className="eyebrow">Skills</p>
+        <h2 className="section-title">Tools I work with</h2>
+      </Reveal>
 
-      <dl className="mt-12 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
-        {skills.map((row) => (
-          <div key={row.group} className="grid gap-3 px-6 py-5 sm:grid-cols-12 sm:gap-6 sm:px-8">
-            <dt className="text-sm font-semibold text-slate-900 sm:col-span-3 sm:pt-0.5">{row.group}</dt>
-            <dd className="sm:col-span-9">
-              <ul className="flex flex-wrap gap-2">
+      <div className="mt-12 grid gap-5 md:grid-cols-2 md:gap-6">
+        {skills.map((row, i) => (
+          <Reveal
+            key={row.group}
+            delay={i === 0 ? 0 : ((i - 1) % 2) * 100}
+            className={`h-full ${i === 0 ? 'md:col-span-2' : ''}`}
+          >
+            <div className="card card-hover h-full p-6">
+              <h3 className="text-sm font-semibold text-slate-900">{row.group}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {row.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-sm text-slate-700"
+                    className="rounded-lg bg-slate-50 px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-900/5 transition-colors duration-300 hover:bg-primary/5 hover:text-primary hover:ring-primary/20"
                   >
                     {item}
                   </li>
                 ))}
               </ul>
-            </dd>
-          </div>
+            </div>
+          </Reveal>
         ))}
-      </dl>
+      </div>
     </div>
   </section>
 );

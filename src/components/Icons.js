@@ -54,7 +54,13 @@ export const ExternalIcon = ({ className = 'w-4 h-4' }) => (
   </svg>
 );
 
-export const ArrowUpIcon = ({ className = 'w-5 h-5' }) => (
+export const ArrowUpRightIcon = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} {...stroke}>
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+);
+
+export const ArrowUpIcon =({ className = 'w-5 h-5' }) => (
   <svg className={className} {...stroke}>
     <path d="M12 19V5m-6 6 6-6 6 6" />
   </svg>

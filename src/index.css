@@ -5,11 +5,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply bg-white text-slate-900 font-sans antialiased;
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
   }
 
   ::selection {
@@ -18,7 +18,7 @@
 
   a:focus-visible,
   button:focus-visible {
-    @apply outline-none ring-2 ring-primary ring-offset-2;
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-slate-50;
   }
 }
 
@@ -28,7 +28,7 @@
   }
 
   .section {
-    @apply py-20 md:py-28;
+    @apply py-16 md:py-24;
   }
 
   .eyebrow {
@@ -43,34 +43,61 @@
     @apply mt-4 max-w-2xl text-base md:text-lg text-slate-600 leading-relaxed;
   }
 
+  /* Soft surfaces */
+  .card {
+    @apply rounded-2xl bg-white shadow-soft ring-1 ring-slate-900/5;
+  }
+
+  .card-hover {
+    @apply transition duration-500 ease-smooth hover:-translate-y-1 hover:shadow-soft-lg;
+  }
+
+  /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 ease-smooth;
   }
 
   .btn-primary {
-    @apply btn bg-slate-900 text-white hover:bg-slate-700;
+    @apply btn bg-primary text-white shadow-sm hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-md;
   }
 
   .btn-secondary {
-    @apply btn border border-slate-300 bg-white text-slate-900 hover:border-slate-400 hover:bg-slate-50;
+    @apply btn bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/10 hover:-translate-y-0.5 hover:shadow-md;
   }
 
   .tag {
-    @apply inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700;
+    @apply inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600;
   }
 
   .text-link {
-    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 underline-offset-4 hover:text-primary hover:underline;
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 transition-colors duration-300 hover:text-primary;
   }
 
   .field {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+    @apply w-full rounded-xl border-0 bg-slate-50 px-4 py-3 text-sm text-slate-900 ring-1 ring-slate-900/10 placeholder-slate-400 transition duration-300 ease-smooth focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/60;
+  }
+
+  /* Scroll reveal (see components/Reveal.js) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *,
