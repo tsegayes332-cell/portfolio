@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { profile } from '../data/profile';
 import { GitHubIcon, MailIcon, PhoneIcon, PinIcon } from './Icons';
 import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
 
 const emptyForm = { name: '', email: '', subject: '', message: '' };
 
@@ -61,44 +62,44 @@ const Contact = () => {
   return (
     <section id="contact" className="section">
       <div className="container-custom grid gap-12 lg:grid-cols-12">
-        <Reveal className="lg:col-span-5">
-          <p className="eyebrow">Contact</p>
-          <h2 className="section-title">Let's work together</h2>
-          <p className="section-lead">
-            I'm open to full-time roles and freelance projects. Send a message here or reach me
-            directly.
-          </p>
+        <div className="lg:col-span-5">
+          <SectionHeading
+            index="05"
+            label="Contact"
+            title="Let's work together"
+            lead="I'm open to full-time roles and freelance projects. Send a message here or reach me directly."
+          />
 
-          <ul className="mt-8 space-y-4">
+          <Reveal as="ul" delay={100} className="mt-8 space-y-4">
             {contactRows.map(({ label, value, href, Icon, external }) => (
               <li key={label} className="flex items-center gap-4">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-white text-slate-600 shadow-soft ring-1 ring-slate-900/5">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-surface text-muted shadow-soft ring-1 ring-line dark:shadow-none">
                   <Icon className="h-[18px] w-[18px]" />
                 </span>
                 <div className="text-sm">
-                  <p className="text-slate-500">{label}</p>
+                  <p className="font-mono text-xs text-subtle">{label.toLowerCase()}</p>
                   {href ? (
                     <a
                       href={href}
                       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="font-medium text-slate-900 transition-colors duration-300 hover:text-primary"
+                      className="font-medium text-ink transition-colors duration-300 hover:text-accent"
                     >
                       {value}
                     </a>
                   ) : (
-                    <p className="font-medium text-slate-900">{value}</p>
+                    <p className="font-medium text-ink">{value}</p>
                   )}
                 </div>
               </li>
             ))}
-          </ul>
-        </Reveal>
+          </Reveal>
+        </div>
 
         <Reveal delay={150} className="lg:col-span-7">
           <form onSubmit={handleSubmit} className="card p-6 sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-ink-2">
                   Name
                 </label>
                 <input
@@ -113,7 +114,7 @@ const Contact = () => {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-ink-2">
                   Email
                 </label>
                 <input
@@ -130,8 +131,8 @@ const Contact = () => {
             </div>
 
             <div className="mt-5">
-              <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-medium text-slate-700">
-                Subject <span className="font-normal text-slate-400">(optional)</span>
+              <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-medium text-ink-2">
+                Subject <span className="font-normal text-subtle">(optional)</span>
               </label>
               <input
                 id="contact-subject"
@@ -145,7 +146,7 @@ const Contact = () => {
             </div>
 
             <div className="mt-5">
-              <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-slate-700">
+              <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-ink-2">
                 Message
               </label>
               <textarea
@@ -168,21 +169,21 @@ const Contact = () => {
 
             <div aria-live="polite" className="text-sm">
               {status === 'sent' && (
-                <p className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-emerald-800">
+                <p className="mt-4 rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-700 dark:text-emerald-300">
                   Thanks, your message has been sent. I'll get back to you soon.
                 </p>
               )}
               {status === 'mailto' && (
-                <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-slate-700">
+                <p className="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-ink-2">
                   Your email app should open with the message filled in. If nothing happened, email me at{' '}
-                  <a href={`mailto:${profile.email}`} className="font-medium text-primary underline">
+                  <a href={`mailto:${profile.email}`} className="font-medium text-accent underline">
                     {profile.email}
                   </a>
                   .
                 </p>
               )}
               {status === 'error' && (
-                <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-red-800">
+                <p className="mt-4 rounded-xl bg-red-500/10 px-4 py-3 text-red-700 dark:text-red-300">
                   Sorry, the message couldn't be sent. Please email me at{' '}
                   <a href={`mailto:${profile.email}`} className="font-medium underline">
                     {profile.email}

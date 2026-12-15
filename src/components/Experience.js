@@ -1,29 +1,27 @@
 import React from 'react';
 import { experience } from '../data/profile';
 import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
 
 const Experience = () => (
   <section id="experience" className="section">
     <div className="container-custom">
-      <Reveal>
-        <p className="eyebrow">Experience</p>
-        <h2 className="section-title">Where I've worked</h2>
-      </Reveal>
+      <SectionHeading index="02" label="Experience" title="Where I've worked" />
 
-      <ol className="relative mt-12 space-y-8 before:absolute before:bottom-6 before:left-[7px] before:top-6 before:w-px before:bg-gradient-to-b before:from-primary/40 before:via-slate-200 before:to-transparent">
+      <ol className="relative mt-12 space-y-8 before:absolute before:bottom-6 before:left-[7px] before:top-6 before:w-px before:bg-gradient-to-b before:from-primary/50 before:via-line before:to-transparent">
         {experience.map((job, i) => (
           <Reveal as="li" key={job.company} delay={i * 120} className="relative pl-9 md:pl-12">
             <span
               aria-hidden="true"
-              className={`absolute left-0 top-7 h-[15px] w-[15px] rounded-full border-[3px] border-slate-50 ring-1 ${
-                i === 0 ? 'bg-primary ring-primary/40' : 'bg-slate-300 ring-slate-300'
+              className={`absolute left-0 top-7 h-[15px] w-[15px] rounded-full border-[3px] border-page ring-1 ${
+                i === 0 ? 'bg-primary ring-primary/50' : 'bg-subtle ring-subtle/50'
               }`}
             />
             <div className="card card-hover grid gap-5 p-6 sm:p-8 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-4">
-                <p className="text-sm font-medium text-slate-500">{job.period}</p>
-                <h3 className="mt-1 text-lg font-semibold text-slate-900">{job.role}</h3>
-                <p className="text-sm font-medium text-primary">{job.company}</p>
+                <p className="font-mono text-xs text-subtle">{job.period}</p>
+                <h3 className="mt-1.5 text-lg font-semibold text-ink">{job.role}</h3>
+                <p className="text-sm font-medium text-accent">{job.company}</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
                   {job.stack.map((tech) => (
                     <li key={tech} className="tag">{tech}</li>
@@ -32,11 +30,13 @@ const Experience = () => (
               </div>
 
               <div className="md:col-span-8">
-                {job.summary && <p className="font-medium text-slate-900">{job.summary}</p>}
+                {job.summary && <p className="font-medium text-ink">{job.summary}</p>}
                 <ul className={`space-y-2.5 ${job.summary ? 'mt-3' : ''}`}>
                   {job.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                      <span className="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
+                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted sm:text-[15px]">
+                      <span className="mt-[3px] flex-shrink-0 font-mono text-xs text-accent" aria-hidden="true">
+                        ▹
+                      </span>
                       {point}
                     </li>
                   ))}

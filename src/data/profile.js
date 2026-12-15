@@ -23,20 +23,13 @@ export const profile = {
 export const hero = {
   headline: 'Software developer building production CAD tools, web platforms and mobile apps.',
   intro:
-    'I hold a B.Sc. in Computer Science from Haramaya University. Today I build an AutoCAD add-in in C#/.NET that automates reinforcement detailing for structural engineers, and I ship web and mobile products end to end, from database schema to interface.',
+    "Software developer with a B.Sc. in Computer Science from Haramaya University. I'm currently building an AutoCAD add-in that automates reinforcement detailing for structural engineers, with a background in web and mobile development.",
 };
-
-export const highlights = [
-  { value: '~70k', label: 'lines of production C# in an AutoCAD add-in' },
-  { value: '6', label: 'applications built end to end' },
-  { value: '2', label: 'live payment integrations: Stripe and Chapa' },
-  { value: '3', label: 'interface languages: English, Amharic, Afaan Oromoo' },
-];
 
 export const about = {
   paragraphs: [
     "I'm a software developer based in Ethiopia. Since 2026 I've worked with a structural engineering office, building a production AutoCAD add-in that reads architectural plans and generates reinforcement drawings and bar bending schedules.",
-    "Alongside that I build full-stack web and mobile products: event ticketing, crowdfunding, school management and a farmers' marketplace. I care most about the parts users never see but always feel: payments that can't double-charge, bookings that can't overlap, and interfaces that work in the language people actually speak.",
+    "Alongside that I build full-stack web and mobile products: event ticketing, salon booking, a bakery storefront and a farmers' marketplace. I care most about the parts users never see but always feel: payments that can't double-charge, bookings that can't overlap, and interfaces that work in the language people actually speak.",
   ],
   facts: [
     { label: 'Currently', value: 'Software Developer, Structural Engineering Office' },
@@ -135,25 +128,6 @@ export const projects = [
     image: '/images/projects/bakehub.webp',
     demo: 'https://bakehub-swart.vercel.app',
     code: null,
-  },
-];
-
-export const moreProjects = [
-  {
-    title: 'Donation Platform',
-    type: 'Crowdfunding & payments',
-    summary:
-      'Crowdfunding platform with 95 API endpoints and a 40-table MySQL schema. Stripe Payment Intents for one-time and recurring donations with signature-verified webhooks, plus an offline-capable PWA.',
-    stack: ['PHP 8', 'MySQL', 'Stripe', 'PWA', 'Chart.js'],
-    code: 'https://github.com/tsegayes332-cell/donation-platform',
-  },
-  {
-    title: 'EduSaaS',
-    type: 'School management system',
-    summary:
-      'Six-role school platform (~27,600 lines of PHP, 27-table MySQL schema) with timetable conflict detection, grading, printable transcripts and hardened, CSRF-protected sessions.',
-    stack: ['PHP 8', 'MySQL', 'JavaScript', 'Apache'],
-    code: 'https://github.com/tsegayes332-cell/school-management-system',
   },
 ];
 
